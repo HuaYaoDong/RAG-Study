@@ -7,3 +7,4 @@ math_chunks.jsonl
 database/
 *.txt
 *.md
+data/
