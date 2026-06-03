@@ -52,8 +52,8 @@ class PreparedQuestion:
     history: List[ChatMessage]
 
 
-class ReferenceFinder(ABC):
-    """核心需要的能力：根据问题找到参考资料。"""
+class ReferencePort(ABC):
+    """核心声明的能力边界：根据问题找到参考资料。"""
 
     @abstractmethod
     def find_reference_materials(
@@ -64,8 +64,8 @@ class ReferenceFinder(ABC):
         pass
 
 
-class AnswerWriter(ABC):
-    """核心需要的能力：根据问题、参考资料和历史记录写出回答。"""
+class AnswerPort(ABC):
+    """核心声明的能力边界：根据问题、参考资料和历史记录写出回答。"""
 
     @abstractmethod
     def write_answer(
@@ -89,8 +89,8 @@ class AnswerWriter(ABC):
         )
 
 
-class MessageStore(ABC):
-    """核心需要的能力：保存问题、读取历史、保存回答。"""
+class MessageStorePort(ABC):
+    """核心声明的能力边界：保存问题、读取历史、保存回答。"""
 
     @abstractmethod
     def save_user_question(self, conversation_id: str, question: str) -> None:
@@ -115,9 +115,9 @@ class AskService:
 
     def __init__(
         self,
-        reference_finder: ReferenceFinder,
-        answer_writer: AnswerWriter,
-        message_store: MessageStore,
+        reference_finder: ReferencePort,
+        answer_writer: AnswerPort,
+        message_store: MessageStorePort,
     ):
         self.reference_finder = reference_finder
         self.answer_writer = answer_writer
@@ -178,3 +178,9 @@ class AskService:
             answer=answer,
             references=prepared.references,
         )
+
+
+# Backward-compatible names used by the existing main branch code.
+ReferenceFinder = ReferencePort
+AnswerWriter = AnswerPort
+MessageStore = MessageStorePort

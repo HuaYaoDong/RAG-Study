@@ -1,7 +1,7 @@
 from functools import lru_cache
 from typing import Any, Dict, Iterator, Optional
 
-from message_store_adapter import SQLiteMessageStore
+from message_store_adapter import SQLiteMessageStoreAdapter
 from qa_core import AskQuestionRequest, AskQuestionResult, AskService, PreparedQuestion
 from qa_models import RetrievalConfig
 from qa_storage import (
@@ -10,7 +10,7 @@ from qa_storage import (
     list_conversations,
     list_messages,
 )
-from rag_adapters import LLMAnswerWriter, RagReferenceFinder
+from rag_adapters import LLMAnswerAdapter, RagReferenceAdapter
 
 
 @lru_cache(maxsize=1)
@@ -18,9 +18,9 @@ def get_ask_service() -> AskService:
     """统一装配外部依赖，让 API 和 Temporal 使用同一套问答核心。"""
 
     return AskService(
-        reference_finder=RagReferenceFinder(),
-        answer_writer=LLMAnswerWriter(),
-        message_store=SQLiteMessageStore(),
+        reference_finder=RagReferenceAdapter(),
+        answer_writer=LLMAnswerAdapter(),
+        message_store=SQLiteMessageStoreAdapter(),
     )
 
 

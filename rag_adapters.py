@@ -1,10 +1,10 @@
 from typing import Any, Dict, Iterator, List, Optional
 
-from qa_core import AnswerWriter, ChatMessage, ReferenceFinder, ReferenceMaterial
+from qa_core import AnswerPort, ChatMessage, ReferenceMaterial, ReferencePort
 
 
-class RagReferenceFinder(ReferenceFinder):
-    """把现有 RAG 检索能力包装成核心需要的 ReferenceFinder。"""
+class RagReferenceAdapter(ReferencePort):
+    """把现有 RAG 检索能力包装成核心需要的 ReferencePort。"""
 
     def __init__(self):
         from rag_retrieve import MathRetriever
@@ -42,8 +42,8 @@ class RagReferenceFinder(ReferenceFinder):
         )
 
 
-class LLMAnswerWriter(AnswerWriter):
-    """把现有大模型生成能力包装成核心需要的 AnswerWriter。"""
+class LLMAnswerAdapter(AnswerPort):
+    """把现有大模型生成能力包装成核心需要的 AnswerPort。"""
 
     def __init__(self):
         from rag_generate import init_llm
@@ -112,3 +112,8 @@ class _SimpleDocument:
     def __init__(self, page_content: str, metadata: Dict[str, Any]):
         self.page_content = page_content
         self.metadata = metadata
+
+
+# Backward-compatible names used by the existing main branch code.
+RagReferenceFinder = RagReferenceAdapter
+LLMAnswerWriter = LLMAnswerAdapter

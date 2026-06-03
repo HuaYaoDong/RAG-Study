@@ -1,12 +1,12 @@
 import uuid
 from typing import Any, Dict, List, Optional
 
-from qa_core import AskQuestionResult, ChatMessage, MessageStore, ReferenceMaterial
+from qa_core import AskQuestionResult, ChatMessage, MessageStorePort, ReferenceMaterial
 from qa_storage import create_message, list_recent_messages
 
 
-class SQLiteMessageStore(MessageStore):
-    """把现有 SQLite 存储函数包装成核心需要的 MessageStore 能力。"""
+class SQLiteMessageStoreAdapter(MessageStorePort):
+    """把现有 SQLite 存储函数包装成核心需要的 MessageStorePort。"""
 
     def __init__(self, history_limit: int = 20):
         self.history_limit = history_limit
@@ -90,3 +90,7 @@ class SQLiteMessageStore(MessageStore):
         if snippet.count("$$") % 2 == 1:
             snippet = snippet[: snippet.rfind("$$")].rstrip()
         return f"{snippet}..."
+
+
+# Backward-compatible name used by the existing main branch code.
+SQLiteMessageStore = SQLiteMessageStoreAdapter
